@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Management Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="page-admin">
+  <header class="header">
+    <h1>Admin Management Portal</h1>
+    <div class="header-right">
+      <span id="welcome-message"></span>
+      <button id="logout-button" class="btn logout">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button id="nav-lost" class="tab">Lost Items</button>
+    <button id="nav-found" class="tab">Found Items</button>
+    <button id="nav-claimed" class="tab">Claimed Items</button>
+    <button id="nav-add-found" class="tab primary">+ Add Found Item</button>
+  </nav>
+
+  <!-- Lost -->
+  <section id="page-lost" class="page-content">
+    <h2>Lost Items</h2>
+    <div id="lost-items-list" class="items-list"></div>
+  </section>
+
+  <!-- Found -->
+  <section id="page-found" class="page-content hidden">
+    <h2>Found Items</h2>
+    <div id="found-items-list" class="items-list"></div>
+  </section>
+
+  <!-- Claimed -->
+  <section id="page-claimed" class="page-content hidden">
+    <h2>Claimed Items</h2>
+    <div id="claimed-items-list" class="items-list"></div>
+  </section>
+
+  <!-- EDIT MODAL -->
+  <div id="edit-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Item</h3>
+        <button class="close-button">&times;</button>
+      </div>
+      <form id="edit-form" class="modal-form">
+        <input type="hidden" id="edit-item-id"/>
+
+        <label>Item Name:</label>
+        <input id="edit-item-name" type="text" required/>
+
+        <label>Category:</label>
+        <select id="edit-category">
+          <option>Electronics</option>
+          <option>Accessories</option>
+          <option>Books</option>
+          <option>Clothing</option>
+          <option>Other</option>
+        </select>
+
+        <label>Location:</label>
+        <input id="edit-location" type="text"/>
+
+        <label>Description:</label>
+        <textarea id="edit-description"></textarea>
+
+        <label>Status:</label>
+        <select id="edit-status">
+          <option>Lost</option>
+          <option>Found</option>
+          <option>Claimed</option>
+        </select>
+
+        <button type="submit" class="btn primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD FOUND MODAL -->
+  <div id="add-found-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Found Item</h3>
+        <button class="close-button-add">&times;</button>
+      </div>
+      <form id="add-found-form" class="modal-form">
+        <label>Item Name:</label>
+        <input id="add-item-name" type="text" required/>
+
+        <label>Category:</label>
+        <select id="add-category">
+          <option>Electronics</option>
+          <option>Accessories</option>
+          <option>Books</option>
+          <option>Clothing</option>
+          <option>Other</option>
+        </select>
+
+        <label>Location (e.g., Security Room):</label>
+        <input id="add-location" type="text"/>
+
+        <label>Description:</label>
+        <textarea id="add-description"></textarea>
+
+        <label>Contact for Admin (optional):</label>
+        <input id="add-contact" type="text"/>
+
+        <label>Date Found (optional):</label>
+        <input id="add-date" type="date"/>
+
+        <label>Upload Image (optional):</label>
+        <input id="add-image" type="file" accept="image/*"/>
+
+        <button type="submit" class="btn primary">Add Found Item</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

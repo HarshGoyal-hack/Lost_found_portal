@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>College Lost & Found Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="page-student">
+  <header class="header">
+    <h1>College Lost & Found Portal</h1>
+    <div class="header-right">
+      <span id="welcome-message"></span>
+      <button id="logout-button" class="btn logout">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button id="nav-report"  class="tab">Report an Item</button>
+    <button id="nav-lost"    class="tab">Lost Items</button>
+    <button id="nav-found"   class="tab">Found Items</button>
+    <button id="nav-claimed" class="tab">Claimed Items</button>
+  </nav>
+
+  <!-- Report -->
+  <section id="page-report" class="page-content">
+    <h2>Report an Item</h2>
+    <form id="report-form" class="report-form">
+      <label>Item Name:</label>
+      <input id="item-name" type="text" required/>
+
+      <label>Category:</label>
+      <select id="category">
+        <option>Electronics</option>
+        <option>Accessories</option>
+        <option>Books</option>
+        <option>Clothing</option>
+        <option>Other</option>
+      </select>
+
+      <label>Location:</label>
+      <input id="location" type="text"/>
+
+      <label>Description:</label>
+      <textarea id="description"></textarea>
+
+      <label>Contact Info (for Admin):</label>
+      <input id="contact" type="text"/>
+
+      <label>Are you reporting a...</label>
+      <select id="item-type">
+        <option value="LOST">Lost Item</option>
+        <option value="FOUND">Found Item</option>
+      </select>
+
+      <label>Date Lost (optional):</label>
+      <input id="date-lost" type="date"/>
+
+      <label>Upload Image (Optional):</label>
+      <input id="item-image" type="file" accept="image/*"/>
+
+      <button type="submit" class="btn primary">Submit Report</button>
+    </form>
+  </section>
+
+  <!-- Lost -->
+  <section id="page-lost" class="page-content hidden">
+    <h2>Lost Items</h2>
+    <select id="lost-category-filter" class="category-filter" data-list-id="lost-items-list">
+      <option>All</option><option>Electronics</option><option>Accessories</option>
+      <option>Books</option><option>Clothing</option><option>Other</option>
+    </select>
+    <div id="lost-items-list" class="items-list"></div>
+  </section>
+
+  <!-- Found -->
+  <section id="page-found" class="page-content hidden">
+    <h2>Found Items</h2>
+    <select id="found-category-filter" class="category-filter" data-list-id="found-items-list">
+      <option>All</option><option>Electronics</option><option>Accessories</option>
+      <option>Books</option><option>Clothing</option><option>Other</option>
+    </select>
+    <div id="found-items-list" class="items-list"></div>
+  </section>
+
+  <!-- Claimed -->
+  <section id="page-claimed" class="page-content hidden">
+    <h2>Claimed Items</h2>
+    <select id="claimed-category-filter" class="category-filter" data-list-id="claimed-items-list">
+      <option>All</option><option>Electronics</option><option>Accessories</option>
+      <option>Books</option><option>Clothing</option><option>Other</option>
+    </select>
+    <div id="claimed-items-list" class="items-list"></div>
+  </section>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
